@@ -1,16 +1,45 @@
+import numpy
+import random
+
+
 def set_array_sizes():
     lines = input('Введите количество строк: ')
     columns = input('Введите количество столбцов: ')
     return lines, columns
 
 
+def create_array(array_sizes):
+    array = numpy.empty(array_sizes)
+    variant_choice = input(
+        'Как вы хотите создать массив?\n'
+        '1 - вручную;\n'
+        '2 - автоматически;\n'
+        '3 - вернуться назад.\n'
+    )
+    if variant_choice == '3':
+        return None
+    for line_index in range(array_sizes[0]):
+        for column_index in range(array_sizes[1]):
+            if variant_choice == '1':
+                number = int(input('Введите число: '))
+            elif variant_choice == '2':
+                number = random.randrange(101)
+            else:
+                return None
+            array[line_index][column_index] = number
+    return array
+
+
 def main():
     menu_choice = input(
         'Что вы хотите сделать?\n'
         '1 - задать размеры массива;\n'
+        '2 - создать массив;\n'
     )
     if menu_choice == '1':
         sizes = set_array_sizes()
+    elif menu_choice == '2':
+        array = create_array(sizes)
 
 
 if __name__ == '__main__':
