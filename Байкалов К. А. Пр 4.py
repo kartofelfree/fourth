@@ -38,6 +38,7 @@ def main():
             '1 - задать размеры массива;\n'
             '2 - создать массив;\n'
             '3 - просмотреть созданный массив;\n'
+            '5 - выйти из программы;\n'
         )
         if menu_choice == '1':
             sizes = set_array_sizes()
@@ -45,6 +46,8 @@ def main():
             array = create_array(sizes)
         elif menu_choice == '3':
             print(array)
+        elif menu_choice == '5':
+            program_running = False
 
 
 if __name__ == '__main__':
