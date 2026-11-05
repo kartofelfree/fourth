@@ -30,6 +30,16 @@ def create_array(array_sizes):
     return array
 
 
+def display_negative_element_index(array, array_sizes):
+    elements_index = []
+    for line_index in range(array_sizes[0]):
+        for column_index in range(array_sizes[1]):
+            if array[line_index][column_index] < 0:
+                element_index = [line_index, column_index]
+                elements_index.append(element_index)
+    return elements_index
+
+
 def main():
     program_running = True
     while program_running:
@@ -59,6 +69,8 @@ def main():
                 'д) вычислить сумму положительных элементов массива,'
                 'которые стоят в строках, не содержащих нулевых элементов.\n'
             )
+            if variant_choice.lower() == 'а':
+                print(display_negative_element_index(array, sizes))
         elif menu_choice == '5':
             program_running = False
 
