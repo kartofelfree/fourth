@@ -52,6 +52,18 @@ def multiples_of_5_index(array, array_sizes):
     return dict(zip(elements, elements_index))
 
 
+def positive_elements_above_diagonal(array, array_sizes):
+    count = 0
+    for line_index in range(array_sizes[0]):
+        for column_index in range(array_sizes[1]):
+            if (
+                line_index < column_index
+                and array[line_index][column_index] > 0
+            ):
+                count += 1
+    return count
+
+
 def main():
     program_running = True
     while program_running:
@@ -85,6 +97,8 @@ def main():
                 print(display_negative_element_index(array, sizes))
             elif variant_choice.lower() == 'б':
                 print(multiples_of_5_index(array, sizes))
+            elif variant_choice.lower() == 'в':
+                print(positive_elements_above_diagonal(array, sizes))
         elif menu_choice == '5':
             program_running = False
 
