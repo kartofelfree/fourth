@@ -64,6 +64,14 @@ def positive_elements_above_diagonal(array, array_sizes):
     return count
 
 
+def swap_first_last_column(array, array_sizes):
+    for line_index in range(array_sizes[0]):
+        array[line_index][0], array[line_index][-1] = (
+            array[line_index][-1], array[line_index][0]
+        )
+    return array
+
+
 def main():
     program_running = True
     while program_running:
@@ -99,6 +107,8 @@ def main():
                 print(multiples_of_5_index(array, sizes))
             elif variant_choice.lower() == 'в':
                 print(positive_elements_above_diagonal(array, sizes))
+            elif variant_choice.lower() == 'г':
+                print(swap_first_last_column(array, sizes))
         elif menu_choice == '5':
             program_running = False
 
