@@ -40,6 +40,18 @@ def display_negative_element_index(array, array_sizes):
     return elements_index
 
 
+def multiples_of_5_index(array, array_sizes):
+    elements_index = []
+    elements = []
+    for line_index in range(array_sizes[0]):
+        for column_index in range(array_sizes[1]):
+            if array[line_index][column_index] % 5 == 0:
+                element_index = [line_index, column_index]
+                elements_index.append(element_index)
+                elements.append(int(array[line_index][column_index]))
+    return dict(zip(elements, elements_index))
+
+
 def main():
     program_running = True
     while program_running:
@@ -71,6 +83,8 @@ def main():
             )
             if variant_choice.lower() == 'а':
                 print(display_negative_element_index(array, sizes))
+            elif variant_choice.lower() == 'б':
+                print(multiples_of_5_index(array, sizes))
         elif menu_choice == '5':
             program_running = False
 
