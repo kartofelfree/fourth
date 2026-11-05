@@ -72,6 +72,20 @@ def swap_first_last_column(array, array_sizes):
     return array
 
 
+def sum_positive_elements_without_zero(array, array_sizes):
+    elements_sum = 0
+    for line_index in range(array_sizes[0]):
+        count = 0
+        for column_index in range(array_sizes[1]):
+            if array[line_index][column_index] == 0:
+                count += 1
+        if count == 0:
+            for element in array[line_index]:
+                if element > 0:
+                    elements_sum += element
+    return elements_sum
+
+
 def main():
     program_running = True
     while program_running:
@@ -109,6 +123,8 @@ def main():
                 print(positive_elements_above_diagonal(array, sizes))
             elif variant_choice.lower() == 'г':
                 print(swap_first_last_column(array, sizes))
+            elif variant_choice.lower() == 'д':
+                print(sum_positive_elements_without_zero(array, sizes))
         elif menu_choice == '5':
             program_running = False
 
