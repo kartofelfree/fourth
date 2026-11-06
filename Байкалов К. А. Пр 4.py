@@ -3,18 +3,21 @@ import random
 
 
 def set_array_sizes():
+    """Задаёт размеры массива"""
     try:
-        lines = int(input('Введите количество строк: '))
+        lines = int(input('\nВведите количество строк: '))
         columns = int(input('Введите количество столбцов: '))
+        print('Вы задали размеры массива.\n')
         return lines, columns
     except ValueError:
-        print('Количество должно быть целым числом.')
+        print('Количество должно быть целым числом.\n')
 
 
 def create_array(array_sizes):
+    """Создаёт массив выбранным способом"""
     array = numpy.zeros(array_sizes)
     variant_choice = input(
-        'Как вы хотите создать массив?\n'
+        '\nКак вы хотите создать массив?\n'
         '1 - вручную;\n'
         '2 - автоматически;\n'
         '3 - вернуться назад.\n'
@@ -29,24 +32,28 @@ def create_array(array_sizes):
                 elif variant_choice == '2':
                     number = random.randrange(101)
                 else:
+                    print('Неизвестная команда.\n')
                     return None
                 array[line_index][column_index] = number
             except ValueError:
-                print('Число должно быть целым.')
+                print('Число должно быть целым.\n')
+    print('Вы создали массив.\n')
     return array
 
 
 def display_negative_element_index(array, array_sizes):
+    """Выводит на экран индексы отрицательных элементов массива"""
     elements_index = []
     for line_index in range(array_sizes[0]):
         for column_index in range(array_sizes[1]):
             if array[line_index][column_index] < 0:
                 element_index = [line_index, column_index]
                 elements_index.append(element_index)
-    return elements_index
+    return f'\nИндексы отрицательных элементов массива: {elements_index}\n'
 
 
 def multiples_of_5_index(array, array_sizes):
+    """Выводит на экран элементы, кратные 5, и их индексы"""
     elements_index = []
     elements = []
     for line_index in range(array_sizes[0]):
@@ -55,10 +62,13 @@ def multiples_of_5_index(array, array_sizes):
                 element_index = [line_index, column_index]
                 elements_index.append(element_index)
                 elements.append(int(array[line_index][column_index]))
-    return dict(zip(elements, elements_index))
+    result = dict(zip(elements, elements_index))
+    return f'\nИндексы элементов, кратных 5: {result}\n'
 
 
 def positive_elements_above_diagonal(array, array_sizes):
+    """Выводит количество положительный элементов массива,
+    расположенных выше главной диагонали"""
     count = 0
     for line_index in range(array_sizes[0]):
         for column_index in range(array_sizes[1]):
@@ -67,18 +77,27 @@ def positive_elements_above_diagonal(array, array_sizes):
                 and array[line_index][column_index] > 0
             ):
                 count += 1
-    return count
+    return (
+        f'\nКоличество положительных элементов, '
+        f'расположенных выше главной диагонали: {count}\n'
+    )
 
 
 def swap_first_last_column(array, array_sizes):
+    """Меняет местами первый и последний столбец массива"""
     for line_index in range(array_sizes[0]):
         array[line_index][0], array[line_index][-1] = (
             array[line_index][-1], array[line_index][0]
         )
-    return array
+    return (
+        f'\nМассив, у которого поменяли местами'
+        f'первый и последний столбец:\n{array}\n'
+    )
 
 
 def sum_positive_elements_without_zero(array, array_sizes):
+    """Выводит на экран сумму полложительных элементов массива,
+    расположенных в строках, не содержащих нулевых элементов"""
     elements_sum = 0
     for line_index in range(array_sizes[0]):
         count = 0
@@ -89,7 +108,10 @@ def sum_positive_elements_without_zero(array, array_sizes):
             for element in array[line_index]:
                 if element > 0:
                     elements_sum += element
-    return elements_sum
+    return (
+        f'\nСумма положительных элементов строк, '
+        f'не содержащих нулевых элементов: {elements_sum}\n'
+    )
 
 
 def main():
@@ -109,10 +131,10 @@ def main():
             elif menu_choice == '2':
                 array = create_array(sizes)
             elif menu_choice == '3':
-                print(array)
+                print(f'\nСозданный массив:\n{array}\n')
             elif menu_choice == '4':
                 variant_choice = input(
-                    'Какую функцию вы хотите выполнить?\n'
+                    '\nКакую функцию вы хотите выполнить?\n'
                     'a) напечатать индексы отрицательных элементов массива;\n'
                     'б) вывести на экран элементы массива, кратные 5,'
                     'и их индексы;\n'
@@ -133,10 +155,15 @@ def main():
                     print(swap_first_last_column(array, sizes))
                 elif variant_choice.lower() == 'д':
                     print(sum_positive_elements_without_zero(array, sizes))
+                else:
+                    print('\nНеизвестная команда.\n')
             elif menu_choice == '5':
                 program_running = False
+            else:
+                print('\nНеизвестная команда.\n')
         except UnboundLocalError, TypeError:
-            print('Вы не задали размеры массива или не создали его.')
+            print('Вы не задали размеры массива или не создали его.\n')
+    print('\nРабота программы завершена.')
 
 
 if __name__ == '__main__':
