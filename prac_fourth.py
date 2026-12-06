@@ -99,7 +99,7 @@ def swap_first_last_column(array, array_sizes):
 
 
 def sum_positive_elements_without_zero(array, array_sizes):
-    """Выводит на экран сумму полложительных элементов массива,
+    """Выводит на экран сумму положительных элементов массива,
     расположенных в строках, не содержащих нулевых элементов"""
     elements_sum = 0
     for line_index in range(array_sizes[0]):
