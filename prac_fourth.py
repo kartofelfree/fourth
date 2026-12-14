@@ -2,6 +2,8 @@ import numpy
 import random
 
 
+
+
 def set_array_sizes():
     """Задаёт размеры массива"""
     try:
