@@ -10,7 +10,11 @@ def set_array_sizes():
     """Задаёт размеры массива"""
     try:
         lines = int(input('\nВведите количество строк: '))
+        if lines<=0:
+            raise ValueError
         columns = int(input('Введите количество столбцов: '))
+        if columns<=0:
+            raise ValueError
         print('Вы задали размеры массива.\n')
         return lines, columns
     except ValueError:
